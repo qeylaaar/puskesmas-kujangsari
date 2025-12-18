@@ -1,0 +1,183 @@
+/* src/pages/LayananKlaster/LayananSubDetailPage.css */
+
+/* --- LAYOUT UTAMA --- */
+.sub-detail-page-wrapper {
+  background-color: #f4f7f9;
+  min-height: 100vh;
+  width: 100%;
+  padding-bottom: 50px;
+}
+
+.sub-detail-container {
+  max-width: 900px; /* Lebar container pas untuk mode list */
+  margin: 0 auto;
+  padding: 40px 20px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.loading-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* --- TOMBOL KEMBALI (BIRU JELAS) --- */
+.header-nav {
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: flex-start;
+  padding-left: 10px; /* Tambahan padding biar ga mepet kiri banget */
+}
+
+.btn-back {
+  /* Kita pakai !important untuk memaksa warnanya keluar */
+  background-color: #213A58 !important; /* Warna Biru Tua */
+  color: #ffffff !important;            /* Teks Putih */
+  
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 2px solid #213A58 !important; /* Border senada */
+  padding: 12px 25px !important;
+  border-radius: 50px !important;
+  
+  font-weight: 700 !important;          /* Font tebal */
+  font-size: 1rem !important;
+  cursor: pointer;
+  text-decoration: none !important;
+  
+  /* Bayangan biar tombolnya "ngangkat" */
+  box-shadow: 0 4px 10px rgba(33, 58, 88, 0.3) !important;
+  transition: all 0.3s ease !important;
+}
+
+.btn-back:hover {
+  background-color: #152238 !important; /* Warna lebih gelap pas di-hover */
+  transform: translateY(-3px);            /* Gerak naik dikit */
+  box-shadow: 0 6px 15px rgba(33, 58, 88, 0.4) !important;
+}
+
+.icon-back {
+  font-size: 1.1rem;
+}
+
+/* --- HEADER --- */
+.content-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.main-title {
+  color: #213A58;
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.description-text {
+  color: #555;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.instruction-text {
+  text-align: center;
+  color: #888;
+  font-size: 0.9rem;
+  font-style: italic;
+  margin-bottom: 25px;
+}
+
+/* --- LIST KARTU --- */
+.cards-list-container {
+  display: flex;
+  flex-direction: column; /* Susun ke bawah */
+  gap: 20px;
+  width: 100%;
+}
+
+/* --- 🔥 KARTU CUSTOM (SOLUSI FINAL) 🔥 --- */
+.custom-wide-card {
+  display: flex; /* Layout Mendatar (Kiri-Kanan) */
+  flex-direction: row;
+  align-items: center;
+  background-color: white;
+  border-radius: 15px;
+  padding: 25px 30px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid #edf2f7;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.custom-wide-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(33, 58, 88, 0.1);
+  border-color: #cbd5e0;
+}
+
+/* Bagian Gambar */
+.card-image-wrapper {
+  flex-shrink: 0; /* Gambar jangan menyusut */
+  width: 80px;
+  height: 80px;
+  margin-right: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f0f7ff;
+  border-radius: 50%; /* Lingkaran background kecil di belakang icon */
+}
+
+.card-image-wrapper img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+
+/* Bagian Teks */
+.card-text-wrapper {
+  flex-grow: 1;
+  text-align: left;
+}
+
+.card-text-wrapper h3 {
+  margin: 0 0 5px 0;
+  color: #213A58;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.card-subtitle {
+  margin: 0;
+  color: #0d6efd; /* Biru muda untuk jam/hari */
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+/* --- CSS MODAL TEXT FIX --- */
+.modal-content p, .modal-description {
+  white-space: pre-line !important; 
+  line-height: 1.8;
+  text-align: left;
+}
+
+/* --- RESPONSIVE (TAMPILAN HP) --- */
+@media (max-width: 600px) {
+  .custom-wide-card {
+    flex-direction: column; /* Balik jadi atas-bawah kalau di HP */
+    text-align: center;
+    padding: 20px;
+  }
+  
+  .card-image-wrapper {
+    margin-right: 0;
+    margin-bottom: 15px;
+  }
+  
+  .card-text-wrapper {
+    text-align: center;
+  }
+}

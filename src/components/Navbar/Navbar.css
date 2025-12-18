@@ -1,0 +1,207 @@
+/* GLOBAL STYLES */
+* {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* NAVBAR CONTAINER UTAMA */
+.navbar {
+  position: fixed;
+  top: 0 !important; /* KUNCI: Paksa navbar menempel di paling atas */
+  z-index: 1000;
+  background-color: #213A58 !important;
+  padding: 15px 30px;
+  width: 100%;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* KONTEN DALAM NAVBAR (class="container" dari Bootstrap) */
+.navbar .container {
+  display: flex; /* Aktifkan flexbox */
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 75px;;
+  max-width: 1400px; /* Atur lebar maksimum untuk responsif */
+  margin: 0 auto; /* Tengah-kan container di dalam navbar fixed */
+  position: relative;
+}
+
+/* LOGO DAN TEKS BRAND */
+.navbar-brand {
+  font-size: 1.6rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  color: #ffffff;
+  text-decoration: none;
+  flex-shrink: 0; /* Logo tidak akan menyusut */
+}
+
+.navbar-brand img {
+  height: 50px; /* Atur tinggi logo secara eksplisit */
+  width: auto;
+}
+
+/* NAVBAR COLLAPSE LAYOUT */
+.navbar-collapse {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+/* MENU NAVIGASI DI TENGAH */
+.navbar-nav-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  margin: 0;
+  list-style: none;
+  flex: 1; /* Ambil ruang yang tersedia */
+  margin-left: 80px; /* Geser menu ke kanan untuk menciptakan balance */
+  margin-right: 80px; /* Geser menu dari kanan untuk balance */
+}
+
+/* TOMBOL LOGIN DI KANAN */
+.navbar-nav-right {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+/* STYLING UNTUK NAV LINKS */
+.navbar-nav .nav-link {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 22px;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  white-space: nowrap;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #f8f9fa;
+  background-color: #15919B;
+  text-decoration: none;
+}
+
+/* ACTIVE link - Untuk react-router-dom v6, NavLink akan menambahkan kelas 'active' */
+.navbar-nav .nav-link.active {
+  background-color: #15919B !important;
+  color: white !important;
+  font-weight: 600;
+}
+
+/* STYLING KHUSUS UNTUK TOMBOL LOGIN */
+.login-btn {
+  background-color: #15919B !important;
+  color: white !important;
+  font-weight: 600;
+  border: 2px solid #15919B;
+  padding: 8px 20px !important;
+  border-radius: 25px !important;
+  transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+  background-color: transparent !important;
+  color: #15919B !important;
+  border-color: #15919B;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(21, 145, 155, 0.3);
+}
+
+/* DROPDOWN MENU */
+.navbar .dropdown-menu {
+  background-color: #213A58;
+  border: none;
+  padding: 5px 0;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  min-width: 180px;
+  margin-top: 10px;
+  border-radius: 0 0 8px 8px;
+  overflow: hidden;
+}
+
+.navbar .dropdown-menu .dropdown-item {
+  color: #ffffff;
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.navbar .dropdown-menu .dropdown-item:hover {
+  background-color: #15919B;
+  color: white;
+  text-decoration: none;
+}
+
+/* MEDIA QUERIES */
+@media (max-width: 991.98px) { /* Gunakan breakpoint Bootstrap */
+  .navbar .container {
+    flex-wrap: wrap; /* Izinkan wrapping untuk toggler */
+    justify-content: space-between; /* Brand kiri, toggler kanan */
+  }
+
+  .navbar-toggler {
+    margin-left: auto; /* Dorong toggler ke kanan jika di-wrap */
+  }
+
+  .navbar-collapse {
+    width: 100%; /* collapse menu ambil lebar penuh */
+    margin-top: 10px; /* Jarak dari toggler */
+    flex-direction: column;
+  }
+
+  .navbar-nav-center {
+    flex-direction: column; /* Tumpuk menu secara vertikal */
+    width: 100%; /* Ambil lebar penuh */
+    gap: 0; /* Hapus gap antar item vertikal */
+    align-items: center; /* Tengahkan item vertikal */
+    margin-bottom: 15px;
+    margin-left: 0; /* Reset margin untuk mobile */
+    margin-right: 0; /* Reset margin untuk mobile */
+  }
+
+  .navbar-nav-right {
+    width: 100%;
+    justify-content: center;
+    margin-left: 0;
+  }
+
+  .navbar-nav .nav-link {
+    width: 100%; /* Ambil lebar penuh */
+    text-align: center;
+    padding: 10px 15px; /* Padding untuk item vertikal */
+  }
+
+  .login-btn {
+    width: auto !important;
+    margin-top: 10px;
+  }
+
+  .navbar .dropdown-menu {
+    position: static; /* Dropdown tidak lagi absolut, mengikuti alur dokumen */
+    width: 100%;
+    min-width: unset;
+    margin-top: 0;
+    border-radius: 0; /* Hapus border radius saat di mobile */
+    box-shadow: none; /* Hapus shadow saat di mobile */
+  }
+
+  .navbar .dropdown-menu .dropdown-item {
+    padding-left: 30px; /* Indentasi item dropdown mobile */
+  }
+}

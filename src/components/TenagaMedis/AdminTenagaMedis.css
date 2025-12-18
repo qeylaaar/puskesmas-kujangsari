@@ -1,0 +1,226 @@
+.config-tenaga-medis-medis-container {
+  text-align: center;
+  padding: 40px 0;
+}
+
+.config-tenaga-medis-medis-title {
+  font-size: 2rem;
+}
+
+.config-tenaga-medis-medis-container .config-tenaga-medis-medis-empty{
+  margin-top: 15px;
+}
+
+.config-tenaga-medis-medis-carousel-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 90%;
+  margin: 0 auto;
+}
+
+.config-tenaga-medis-medis-carousel {
+  overflow: hidden;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.config-tenaga-medis-medis-carousel-track {
+  display: flex;
+  transition: transform 0.3s ease-in-out;
+}
+
+/* Kelas untuk centering ketika gambar sedikit */
+.config-tenaga-medis-medis-carousel-track.centered {
+  justify-content: center;
+}
+
+.config-tenaga-medis-medis-carousel-item {
+  flex: 0 0 calc(100% / 5);
+  padding: 10px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+}
+
+.config-tenaga-medis-medis-card {
+  width: 180px;
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  border-radius: 10px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.config-tenaga-medis-medis-carousel-image {
+  width: 100%;
+  height: 219px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.3s;
+  margin-bottom: 15px;
+}
+
+.config-tenaga-medis-medis-caption {
+  height: 21px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #333;
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.config-tenaga-medis-medis-carousel-image:hover {
+  transform: scale(1.05);
+}
+
+.config-tenaga-medis-medis-carousel-button {
+  background-color: #0d6f83;
+  color: white;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  padding: 10px 15px;
+  z-index: 1;
+  border-radius: 5px;
+  margin: 0 10px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center; 
+}
+
+.config-tenaga-medis-medis-carousel-button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.config-tenaga-medis-medis-carousel-button i {
+  font-size: 1.5rem; 
+}
+
+.config-tenaga-medis-medis-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  overflow: hidden;
+  padding: 20px;
+}
+
+.config-tenaga-medis-medis-popup-image-wrapper {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  position: relative;
+}
+
+.config-tenaga-medis-medis-popup-image {
+  max-width: 100%;
+  max-height: 100%;
+  cursor: grab;
+  transition: transform 0.2s ease-in-out;
+  transform-origin: center;
+}
+
+.config-tenaga-medis-medis-close-button {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  font-size: 1.5rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+.config-tenaga-medis-medis-close-button:hover {
+  background-color: rgba(0, 0, 0, 1);
+}
+
+/* Settings button styling - DIPERBAIKI */
+.config-tenaga-medis-settings-button {
+  background: #007bff;
+  border: none;
+  color: white;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  width: 30px;
+  height: 30px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 3px 10px;
+  vertical-align: middle;
+}
+
+.config-tenaga-medis-settings-button:hover {
+  background: #0056b3;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.config-tenaga-medis-settings-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.config-tenaga-medis-settings-button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+/* Tablet - 2 gambar per baris */
+@media (max-width: 992px) {
+  .config-tenaga-medis-medis-carousel-item {
+    flex: 0 0 calc(100% / 2);
+  }
+  
+  /* Untuk centering di tablet ketika gambar <= 2 */
+  .config-tenaga-medis-medis-carousel-track.centered .config-tenaga-medis-medis-carousel-item {
+    flex: 0 0 auto;
+  }
+}
+
+/* Mobile - 1 gambar per baris */
+@media (max-width: 576px) {
+  .config-tenaga-medis-medis-carousel-item {
+    flex: 0 0 100%;
+  }
+  
+  /* Untuk centering di mobile ketika gambar = 1 */
+  .config-tenaga-medis-medis-carousel-track.centered .config-tenaga-medis-medis-carousel-item {
+    flex: 0 0 auto;
+  }
+}
